@@ -1,0 +1,115 @@
+<!-- Plugin Configuration File -->
+<idea-plugin>
+
+    <id>com.javaguard</id>
+    <name>JavaGuard</name>
+    <vendor url="https://github.com/pranay">Pranay Bochkar</vendor>
+
+    <description><![CDATA[
+        <b>JavaGuard</b> — A smart Java code analysis plugin for IntelliJ IDEA.<br><br>
+        Helps Java developers write better, cleaner, and safer code by detecting
+        common mistakes <b>inline in the editor</b> with quick fix suggestions.<br><br>
+
+        <b>🔴 Error Detections:</b>
+        <ul>
+            <li>Syntax Error Detection</li>
+            <li>Reserved Word Misuse</li>
+            <li>Missing Return Statement</li>
+        </ul>
+
+        <b>🟡 Warning Detections:</b>
+        <ul>
+            <li>Null Safety Warnings</li>
+            <li>Unused Variable Detection</li>
+            <li>Naming Convention Checker</li>
+            <li>Empty Catch Block Detector</li>
+            <li>Magic Number Detector</li>
+        </ul>
+
+        <b>💡 Quick Fixes available for every inspection!</b>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.java</depends>
+
+    <idea-version since-build="253"/>
+
+    <extensions defaultExtensionNs="com.intellij">
+
+        <!-- 🔴 ERROR INSPECTIONS -->
+        <localInspection
+            language="JAVA"
+            shortName="ReservedWordInspection"
+            displayName="Reserved word used as identifier"
+            groupName="JavaGuard"
+            enabledByDefault="true"
+            level="ERROR"
+            implementationClass="com.javaguard.inspections.ReservedWordInspection"/>
+
+        <localInspection
+            language="JAVA"
+            shortName="MissingReturnInspection"
+            displayName="Missing return statement"
+            groupName="JavaGuard"
+            enabledByDefault="true"
+            level="ERROR"
+            implementationClass="com.javaguard.inspections.MissingReturnInspection"/>
+
+        <localInspection
+            language="JAVA"
+            shortName="SyntaxErrorInspection"
+            displayName="Java syntax error detected"
+            groupName="JavaGuard"
+            enabledByDefault="true"
+            level="ERROR"
+            implementationClass="com.javaguard.inspections.SyntaxErrorInspection"/>
+
+        <!-- 🟡 WARNING INSPECTIONS -->
+        <localInspection
+            language="JAVA"
+            shortName="NullSafetyInspection"
+            displayName="Potential NullPointerException"
+            groupName="JavaGuard"
+            enabledByDefault="true"
+            level="WARNING"
+            implementationClass="com.javaguard.inspections.NullSafetyInspection"/>
+
+        <localInspection
+            language="JAVA"
+            shortName="UnusedVariableInspection"
+            displayName="Unused variable detected"
+            groupName="JavaGuard"
+            enabledByDefault="true"
+            level="WARNING"
+            implementationClass="com.javaguard.inspections.UnusedVariableInspection"/>
+
+        <localInspection
+            language="JAVA"
+            shortName="NamingConventionInspection"
+            displayName="Naming convention violation"
+            groupName="JavaGuard"
+            enabledByDefault="true"
+            level="WARNING"
+            implementationClass="com.javaguard.inspections.NamingConventionInspection"/>
+
+        <localInspection
+            language="JAVA"
+            shortName="EmptyCatchInspection"
+            displayName="Empty catch block detected"
+            groupName="JavaGuard"
+            enabledByDefault="true"
+            level="WARNING"
+            implementationClass="com.javaguard.inspections.EmptyCatchInspection"/>
+
+        <localInspection
+            language="JAVA"
+            shortName="MagicNumberInspection"
+            displayName="Magic number detected"
+            groupName="JavaGuard"
+            enabledByDefault="true"
+            level="WARNING"
+            implementationClass="com.javaguard.inspections.MagicNumberInspection"/>
+
+    </extensions>
+
+</idea-plugin>

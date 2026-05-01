@@ -1,0 +1,5 @@
+<html><body>
+<p>Reports variables that may be <b>null</b>, risking a <code>NullPointerException</code>.</p>
+<b>Incorrect:</b><pre>String name; name.length();</pre>
+<b>Correct:</b><pre>String name = ""; name.length();</pre>
+</body></html>

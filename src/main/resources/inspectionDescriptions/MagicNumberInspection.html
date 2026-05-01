@@ -1,0 +1,5 @@
+<html><body>
+<p>Reports <b>magic numbers</b> — raw numeric literals without a named constant.</p>
+<b>Incorrect:</b><pre>if (age > 18) {}</pre>
+<b>Correct:</b><pre>final int ADULT_AGE = 18; if (age > ADULT_AGE) {}</pre>
+</body></html>

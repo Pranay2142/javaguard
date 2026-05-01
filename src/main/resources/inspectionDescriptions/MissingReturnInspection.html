@@ -1,0 +1,5 @@
+<html><body>
+<p>Reports when a <b>non-void method</b> is missing a return statement in all paths.</p>
+<b>Incorrect:</b><pre>public int getAge() { if(true) return 1; }</pre>
+<b>Correct:</b><pre>public int getAge() { if(true) return 1; return 0; }</pre>
+</body></html>

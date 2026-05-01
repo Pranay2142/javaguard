@@ -1,0 +1,5 @@
+<html><body>
+<p>Reports <b>empty catch blocks</b> that silently ignore exceptions.</p>
+<b>Incorrect:</b><pre>catch (Exception e) {}</pre>
+<b>Correct:</b><pre>catch (Exception e) { e.printStackTrace(); }</pre>
+</body></html>
